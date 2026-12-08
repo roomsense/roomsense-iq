@@ -1049,7 +1049,7 @@ void task_discovery_publish(void *param)
 
 		// send discovery for photocell
 		vTaskDelay(100 / portTICK_PERIOD_MS);
-		json = esp_discovery_serialize_sensor(&esp_discovery_light_sensor);
+		json = esp_discovery_serialize_light_sensor(&esp_discovery_light_sensor);
 		esp_mqtt_client_publish(client, esp_discovery_light_sensor.discovery_topic, json, 0, DISCOVERY_QOS, true);
 		free(json);
 
@@ -1793,7 +1793,7 @@ void ha_mqtt_start()
 	ESP_ERROR_CHECK(esp_discovery_init_text(&esp_discovery_pm_status));
 //	ESP_ERROR_CHECK(esp_discovery_init_text(&esp_discovery_mold_risk));
 
-	ESP_ERROR_CHECK(esp_discovery_init_sensor(&esp_discovery_light_sensor));
+	ESP_ERROR_CHECK(esp_discovery_init_light_sensor(&esp_discovery_light_sensor));
 	ESP_ERROR_CHECK(esp_discovery_init_pir_sensor(&esp_discovery_pir_sensor));
 
 	vTaskDelay(100 / portTICK_PERIOD_MS);
