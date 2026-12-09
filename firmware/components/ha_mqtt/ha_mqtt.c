@@ -1401,10 +1401,6 @@ void task_climate_sense_publish(void *param)
 			sprintf(sensor_data, "%d", co);
 			esp_mqtt_client_publish(client, esp_discovery_co.state_topic, sensor_data, 0, T_H_QOS, true);
 
-			// publish state for CO
-			sprintf(sensor_data, "%d", co);
-			esp_mqtt_client_publish(client, esp_discovery_co.state_topic, sensor_data, 0, T_H_QOS, true);
-
 //			sprintf(sensor_data, "%s", roomsense_iq_shared.humidity_status);
 //			esp_mqtt_client_publish(client, esp_discovery_humidity_status.state_topic, sensor_data, 0, DIRECTION_QOS, true);
 //
